@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://miksumia.com/pdf-skryba-fr.html">
+<link rel="alternate" hreflang="en" href="https://miksumia.com/pdf-skryba.html">
+<link rel="alternate" hreflang="fr" href="https://miksumia.com/pdf-skryba-fr.html">
+<title>pdf-skryba — lecteur PDF open source pour Node.js qui vérifie qu'aucun mot n'est perdu</title>
+<meta name="description" content="pdf-skryba lit un PDF en document structuré (titres, paragraphes, listes, tableaux, images, un onglet par page) et vérifie qu'aucun mot n'a été perdu en route. Open source, licence MIT, sur npm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "pdf-skryba",
+  "description": "Lit un PDF en représentation structurée, et vérifie qu'aucun mot n'a été perdu en route.", "inLanguage": "fr",
+  "url": "https://miksumia.com/pdf-skryba-fr.html",
+  "codeRepository": "https://github.com/numiastowski-design/pdf-skryba",
+  "programmingLanguage": "TypeScript",
+  "runtimePlatform": "Node.js 24",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Organization", "name": "Miksumia", "url": "https://miksumia.com/index-fr.html" },
+  "sameAs": ["https://www.npmjs.com/package/pdf-skryba"]
+}
+</script>
+<style>
+  :root{
+    --paper:#FDFDFC;
+    --ink:#14202B;
+    --muted:#5C6B7A;
+    --rule:#DDE3E9;
+    --accent:#1F4B99;
+    --accent-soft:#EDF2FA;
+    --code-bg:#F3F5F8;
+    --serif:"Source Serif 4",Georgia,serif;
+    --sans:"IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--serif);font-size:18px;line-height:1.65;
+  }
+  .wrap{max-width:42rem;margin:0 auto;padding:0 1.5rem}
+  a{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  header{padding:3.5rem 0 0}
+  .mark{font-family:var(--sans);font-weight:500;font-size:.95rem;color:var(--muted);text-decoration:none}
+  h1{font-weight:600;font-size:2.1rem;line-height:1.2;letter-spacing:-.015em;margin:1.75rem 0 .5rem}
+  .lede{font-size:1.12rem;color:var(--muted);margin:0 0 1.5rem;max-width:56ch}
+  .links{font-family:var(--sans);font-size:.95rem;margin:0 0 2.5rem}
+  .links a{margin-right:1.25rem}
+
+  h2{
+    font-weight:600;font-size:1.22rem;letter-spacing:-.005em;
+    margin:2.75rem 0 .6rem;padding-top:1.4rem;border-top:1px solid var(--rule);
+  }
+  p{margin:0 0 1rem;max-width:66ch}
+  ul{margin:0 0 1rem;padding-left:1.15rem;max-width:66ch}
+  li{margin:.4rem 0}
+  code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:.1em .3em;border-radius:3px}
+  pre{
+    font-family:var(--mono);font-size:.82rem;line-height:1.55;
+    background:var(--code-bg);border:1px solid var(--rule);border-radius:4px;
+    padding:1rem 1.15rem;margin:0 0 1.25rem;overflow-x:auto;
+  }
+  pre code{background:none;padding:0;font-size:inherit}
+
+  footer{
+    margin:4rem 0 0;border-top:1px solid var(--rule);
+    padding:1.5rem 0 3.5rem;font-family:var(--sans);font-size:.88rem;color:var(--muted);
+  }
+  footer a{margin-right:1.25rem}
+  .legal{margin-top:.85rem;line-height:1.7}
+
+  @media (max-width:640px){
+    body{font-size:17px}
+    h1{font-size:1.8rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="mark" href="/index-fr.html">Miksumia</a>
+  <span style="float:right;font-family:var(--sans);font-size:.95rem;color:var(--muted)">FR | <a href="/pdf-skryba.html" hreflang="en" lang="en">EN</a></span>
+  <h1>pdf-skryba</h1>
+  <p class="lede">
+    Un lecteur PDF open source pour Node.js. Il lit un PDF en document
+    structuré, et vérifie qu'aucun mot n'a été perdu en route.
+  </p>
+  <p class="links">
+    <a href="https://www.npmjs.com/package/pdf-skryba">npm</a>
+    <a href="https://github.com/numiastowski-design/pdf-skryba">Source sur GitHub</a>
+    <a href="https://github.com/numiastowski-design/pdf-skryba/blob/main/CHANGELOG.md">Historique des versions</a>
+  </p>
+</header>
+
+<h2>Ce qu'il fait</h2>
+<p>
+  pdf-skryba transforme les octets d'un fichier PDF en un document fait de
+  titres, de paragraphes, de listes, de tableaux et d'images, avec un onglet
+  par page. C'est le lecteur PDF de <a href="/publisher-fr.html">Miksumia Publisher</a>,
+  l'application de l'Atlassian Marketplace qui publie des fichiers téléversés
+  sous forme de pages Confluence, et il est publié à part pour que chacun
+  puisse s'en servir.
+</p>
+<p>
+  Extraire le texte d'un PDF presque correctement est facile. Le difficile est
+  de savoir quand un mot a disparu, quand deux mots ont été collés, ou quand un
+  paragraphe a été coupé en deux. pdf-skryba fournit une vérification pour cela
+  précisément : vous lui donnez le texte que vous avez finalement publié, bloc
+  par bloc, et il vous dit ce qui a été perdu, inventé, collé ou coupé, et sur
+  quelle page.
+</p>
+
+<h2>Installation</h2>
+<pre><code>npm install pdf-skryba</code></pre>
+<p>
+  Modules ES, Node.js 24 ou plus récent. Les types TypeScript sont livrés avec
+  le paquet. La licence est MIT.
+</p>
+
+<h2>Lire un PDF</h2>
+<pre><code>import { readFileSync } from "node:fs";
+import { extractPdf } from "pdf-skryba";
+
+const bytes = new Uint8Array(readFileSync("report.pdf"));
+const { document, pageCount, notices } = await extractPdf(bytes);
+
+// document.blocks[0] contient un onglet par page, chacun avec ses blocs :
+// titres, paragraphes, listes, tableaux, images.
+// notices nomme chaque partie qu'il n'a pas pu lire, avec sa raison.</code></pre>
+
+<h2>Vérifier ce que vous avez publié</h2>
+<p>
+  L'entrée <code>pdf-skryba/light</code> ne charge aucun lecteur. Elle compare
+  les mots du PDF au texte que vous avez publié et rend un verdict.
+</p>
+<pre><code>import { textConservation } from "pdf-skryba/light";
+
+const { conservationSource } = await extractPdf(bytes);
+const verdict = textConservation(conservationSource.runs, { blocks: myPublishedTexts });
+
+verdict.decision;      // "ok" | "lost" | "glued" | "abstain"
+verdict.lostPassages;  // chaque passage manquant, avec sa page d'origine</code></pre>
+
+<h2>Principes</h2>
+<ul>
+  <li><strong>Une page, un onglet.</strong> Rien de la page 7 n'est attribué à la page 6.</li>
+  <li><strong>Il s'abstient plutôt que d'inventer.</strong> Un glyphe que rien dans le fichier n'identifie ne publie rien, plutôt qu'une lettre parasite au milieu d'une vraie phrase.</li>
+  <li><strong>Le silence n'est jamais une réponse.</strong> Chaque limite atteinte et chaque partie illisible revient sous forme d'avis (<code>notice</code>) avec une raison nommée.</li>
+  <li><strong>Les pages scannées sont reconnues.</strong> Une page sans couche de texte est comptée et publiée telle quelle ; un fichier scanné de bout en bout est refusé avec le code <code>SCANNED_PDF</code>. La bibliothèque compagnon <a href="https://www.npmjs.com/package/pdf-vizyr">pdf-vizyr</a> lit ces pages autrement.</li>
+  <li><strong>Toute entrée est traitée comme hostile.</strong> Taille, références, profondeur, opérateurs et glyphes ont chacun une borne, et la franchir donne un refus avec un code, jamais une supposition.</li>
+  <li><strong>Déterministe et autonome.</strong> Mêmes octets, même document. Ni réseau, ni système de fichiers, ni identifiants, ni IA.</li>
+</ul>
+
+<h2>Bibliothèques liées</h2>
+<ul>
+  <li><a href="https://www.npmjs.com/package/docs-scribe">docs-scribe</a>, la même idée pour les fichiers Word, PowerPoint et Excel.</li>
+  <li><a href="https://www.npmjs.com/package/doc-ir">doc-ir</a>, le modèle de document partagé par les deux lecteurs, avec la vérification qu'aucun mot n'est perdu.</li>
+  <li><a href="https://www.npmjs.com/package/jpeg-skryba">jpeg-skryba</a>, un décodeur et encodeur JPEG qui donne les mêmes octets que libjpeg-turbo.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>
+  Les questions et les signalements de bogues vont dans les
+  <a href="https://github.com/numiastowski-design/pdf-skryba/issues">issues GitHub</a>,
+  ou à <a href="mailto:contact@miksumia.com">contact@miksumia.com</a>.
+</p>
+
+<footer>
+  <a href="/privacy-fr.html">Politique de confidentialité</a>
+  <a href="/security-fr.html">Sécurité</a>
+  <a href="/policies-fr.html">Politiques</a>
+  <a href="/terms-fr.html">Conditions d'utilisation</a>
+  <a href="/support-fr.html">Support</a>
+  <a href="/guide-fr.html">Guide</a>
+  <a href="/legal-fr.html">Mentions légales</a>
+  <p class="legal">
+    MIKSUMIA — SARL, SIREN 919 860 452, 70 boulevard Desgranges, 92330 Sceaux, France.
+  </p>
+</footer>
+
+</div>
+</body>
+</html>
