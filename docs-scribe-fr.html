@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>docs-scribe — lecteur open source de fichiers Word, PowerPoint, Excel et Google</title>
+<meta name="description" content="docs-scribe lit Word, PowerPoint, Excel et les exports Google en document structuré, et vérifie qu&#x27;aucun mot n&#x27;a été perdu en route. Open source, licence MIT, sur npm.">
+<link rel="canonical" href="https://miksumia.com/docs-scribe-fr.html">
+<link rel="alternate" hreflang="en" href="https://miksumia.com/docs-scribe.html">
+<link rel="alternate" hreflang="fr" href="https://miksumia.com/docs-scribe-fr.html">
+<link rel="alternate" hreflang="x-default" href="https://miksumia.com/docs-scribe.html">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miksumia">
+<meta property="og:title" content="docs-scribe — lecteur open source de fichiers Word, PowerPoint, Excel et Google">
+<meta property="og:description" content="docs-scribe lit Word, PowerPoint, Excel et les exports Google en document structuré, et vérifie qu&#x27;aucun mot n&#x27;a été perdu en route. Open source, licence MIT, sur npm.">
+<meta property="og:url" content="https://miksumia.com/docs-scribe-fr.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "docs-scribe",
+  "description": "Lit Word, PowerPoint, Excel et les exports Google en représentation structurée, et vérifie qu'aucun mot n'a été perdu en route.",
+  "url": "https://miksumia.com/docs-scribe-fr.html",
+  "inLanguage": "fr",
+  "codeRepository": "https://github.com/numiastowski-design/docs-scribe",
+  "programmingLanguage": "TypeScript",
+  "runtimePlatform": "Node.js 24",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": {
+    "@type": "Organization",
+    "name": "Miksumia",
+    "url": "https://miksumia.com/"
+  },
+  "sameAs": [
+    "https://www.npmjs.com/package/docs-scribe"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="wrap">
+
+<header class="site-header">
+  <nav aria-label="Site">
+    <a class="mark" href="/index-fr.html" aria-label="Accueil Miksumia">Miksumia</a>
+    <span class="lang"><a href="/docs-scribe.html" hreflang="en" lang="en">English</a></span>
+  </nav>
+</header>
+
+<main id="main">
+  <p class="back"><a href="/index-fr.html">← Tous les produits</a></p>
+<h1>docs-scribe</h1>
+<p class="lede">
+  Un lecteur open source pour Node.js. Il lit Word, PowerPoint, Excel et les exports Google en document structuré, et vérifie qu'aucun mot n'a été perdu en route.
+</p>
+<p><span class="tag">Bibliothèque</span></p>
+<p class="links">
+  <a href="https://www.npmjs.com/package/docs-scribe">npm</a>
+  <a href="https://github.com/numiastowski-design/docs-scribe">Source sur GitHub</a>
+  <a href="https://github.com/numiastowski-design/docs-scribe/blob/main/CHANGELOG.md">Historique des versions</a>
+</p>
+<h2>Ce qu'il fait</h2>
+<p>
+  docs-scribe est le lecteur de <a href="/publisher-fr.html">Miksumia Publisher</a>
+  pour les formats déclarés : fichiers Word, PowerPoint et Excel, Google Docs et
+  Sheets. Tous reviennent dans une seule représentation : un titre est un titre,
+  qu'il vienne de Word, d'une diapositive ou d'un classeur ; les tableaux gardent
+  leurs fusions et les listes leurs niveaux. Une présentation donne un onglet par
+  diapositive, un classeur un onglet par feuille visible.
+</p>
+<p>
+  Il publie ce que montre l'éditeur, pas ce que le fichier se contente de
+  stocker : feuilles masquées, lignes filtrées, colonnes masquées, texte et formes
+  masqués ne sont jamais publiés. Chaque partie qu'il n'a pas pu publier revient
+  en avis, avec une raison nommée.
+</p>
+
+<h2>Pour qui</h2>
+<p>
+  Les développeurs Node.js qui ont besoin du texte et de la structure de
+  documents Office, pour la recherche, la publication ou un modèle de langage, et
+  qui doivent savoir que le texte publié a gardé chaque mot visible dans le
+  fichier.
+</p>
+
+<h2>Installation</h2>
+<pre><code>npm install docs-scribe</code></pre>
+<p>
+  Modules ES, Node.js 24 ou plus récent. Les types TypeScript sont livrés avec
+  le paquet. Licence MIT.
+</p>
+
+<h2>Lire un document</h2>
+<pre><code>import { readFileSync } from "node:fs";
+import { extractDocx, extractPptx, extractXlsx } from "docs-scribe";
+
+const { doc, images, notices } = await extractDocx(new Uint8Array(readFileSync("report.docx")));
+
+doc.blocks;   // titres, paragraphes, listes, tableaux, références d'images
+notices;      // chaque partie non publiée, avec une raison nommée
+
+await extractPptx(bytes);        // un onglet par diapositive, notes de l'orateur comprises
+await extractXlsx(bytes, "fr");  // un onglet par feuille visible</code></pre>
+
+<h2>Principes</h2>
+<ul>
+  <li><strong>Une archive hostile est refusée avant d'être lue.</strong> Aucune DTD n'est jamais lue, et une archive est jugée sur ses tailles déclarées avant qu'un octet soit décompressé.</li>
+  <li><strong>Vos plafonds, pas les nôtres.</strong> Rien n'est retenu par défaut ; les limites liées à la destination du document sont à vous de les fixer.</li>
+  <li><strong>Il ne répare jamais.</strong> L'entrée <code>docs-scribe/light</code> compare la source avec ce que vous avez publié et signale les mots manquants, groupés par cause.</li>
+  <li><strong>Les limites connues sont écrites.</strong> Un diagramme SmartArt est publié comme son image, une équation donne ses caractères, une formule Excel sa dernière valeur en cache.</li>
+</ul>
+
+<h2>Travaux de référence</h2>
+<p>
+  Ce lecteur s'appuie sur Side Liu, Jiangpeng Liu, Jinwen Xin, Guojun Peng et Jiang Ming, “Beyond the Editing Canvas: Evidence Divergence in OOXML-to-LLM Ingestion”, <a href="https://arxiv.org/abs/2608.25880">arXiv:2608.25880</a>. Ses vingt et une divergences ont été vérifiées une à une contre le code. Sa leçon : c'est le chemin d'extraction, pas le modèle, qui décide de ce qu'un modèle de langage voit d'un document.
+</p>
+
+<h2>Bibliothèques liées</h2>
+<ul>
+  <li><a href="/pdf-skryba-fr.html">pdf-skryba</a>, lit un PDF en document structuré.</li>
+  <li><a href="/doc-ir-fr.html">doc-ir</a>, le modèle de document partagé par les deux lecteurs, avec la vérification qu'aucun mot n'est perdu.</li>
+  <li><a href="/jpeg-skryba-fr.html">jpeg-skryba</a>, un décodeur et encodeur JPEG qui donne les mêmes octets que libjpeg-turbo.</li>
+  <li><a href="/pdf-vizyr-fr.html">pdf-vizyr</a>, lit les pages scannées d'un PDF avec un modèle d'IA que vous fournissez.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>
+  Questions et signalements de bogues : les
+  <a href="https://github.com/numiastowski-design/docs-scribe/issues">issues GitHub</a>,
+  ou <a href="mailto:contact@miksumia.com">contact@miksumia.com</a>.
+</p>
+</main>
+
+<footer>
+  <nav aria-label="Informations légales et politiques">
+    <a href="/privacy-fr.html">Politique de confidentialité</a>
+    <a href="/security-fr.html">Sécurité</a>
+    <a href="/policies-fr.html">Politiques</a>
+    <a href="/terms-fr.html">Conditions d'utilisation</a>
+    <a href="/support-fr.html">Support</a>
+    <a href="/guide-fr.html">Guide</a>
+    <a href="/legal-fr.html">Mentions légales</a>
+  </nav>
+  <p class="legal">
+    MIKSUMIA — SARL, SIREN 919 860 452, 70 boulevard Desgranges, 92330 Sceaux, France.
+  </p>
+</footer>
+
+</div>
+</body>
+</html>

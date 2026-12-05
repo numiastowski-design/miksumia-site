@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pdf-vizyr — read the scanned pages of a PDF with an AI model of your own</title>
+<meta name="description" content="pdf-vizyr reads the scanned pages of a PDF with an AI model of your own, checks the transcriptions, and composes the document in page order on pdf-skryba. Open source, MIT, on npm.">
+<link rel="canonical" href="https://miksumia.com/pdf-vizyr.html">
+<link rel="alternate" hreflang="en" href="https://miksumia.com/pdf-vizyr.html">
+<link rel="alternate" hreflang="fr" href="https://miksumia.com/pdf-vizyr-fr.html">
+<link rel="alternate" hreflang="x-default" href="https://miksumia.com/pdf-vizyr.html">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miksumia">
+<meta property="og:title" content="pdf-vizyr — read the scanned pages of a PDF with an AI model of your own">
+<meta property="og:description" content="pdf-vizyr reads the scanned pages of a PDF with an AI model of your own, checks the transcriptions, and composes the document in page order on pdf-skryba. Open source, MIT, on npm.">
+<meta property="og:url" content="https://miksumia.com/pdf-vizyr.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "pdf-vizyr",
+  "description": "Reads a PDF's scanned pages with an AI model of your own: batches of pages sliced by our own PDF writer, transcriptions checked, the document composed in page order on pdf-skryba.",
+  "url": "https://miksumia.com/pdf-vizyr.html",
+  "inLanguage": "en",
+  "codeRepository": "https://github.com/numiastowski-design/pdf-vizyr",
+  "programmingLanguage": "TypeScript",
+  "runtimePlatform": "Node.js 24",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": {
+    "@type": "Organization",
+    "name": "Miksumia",
+    "url": "https://miksumia.com/"
+  },
+  "sameAs": [
+    "https://www.npmjs.com/package/pdf-vizyr"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+<header class="site-header">
+  <nav aria-label="Site">
+    <a class="mark" href="/" aria-label="Miksumia home">Miksumia</a>
+    <span class="lang"><a href="/pdf-vizyr-fr.html" hreflang="fr" lang="fr">Français</a></span>
+  </nav>
+</header>
+
+<main id="main">
+  <p class="back"><a href="/">← All products</a></p>
+<h1>pdf-vizyr</h1>
+<p class="lede">
+  Reads the scanned pages of a PDF with an AI model of your own, and gives the whole document back, page by page.
+</p>
+<p><span class="tag">Library</span></p>
+<p class="links">
+  <a href="https://www.npmjs.com/package/pdf-vizyr">npm</a>
+  <a href="https://github.com/numiastowski-design/pdf-vizyr">Source on GitHub</a>
+  <a href="https://github.com/numiastowski-design/pdf-vizyr/blob/main/CHANGELOG.md">Changelog</a>
+</p>
+<h2>What it does</h2>
+<p>
+  pdf-vizyr builds on <a href="/pdf-skryba.html">pdf-skryba</a>, which reads the
+  digital text of a PDF and tells which pages have none. pdf-vizyr sends those
+  pages to your model in small batches, checks what comes back, and composes the
+  document again in page order: one tab per page, read or transcribed alike.
+</p>
+<ul>
+  <li><strong>Batches.</strong> At most 10 pages per call and 12 MB per batch, each batch written by pdf-skryba's own PDF writer, with no third-party PDF library.</li>
+  <li><strong>A reading that cannot be trusted fails as a whole.</strong> A low confidence, an empty text or a wrong number of pages is an error, never a partial document.</li>
+  <li><strong>Paragraphs.</strong> A transcription has no structure but its blank lines: each blank line starts a paragraph.</li>
+</ul>
+
+<h2>Who it is for</h2>
+<p>
+  Developers who must read scanned PDFs and have a vision model of their own.
+  pdf-vizyr ships no model: you give it yours, as a function that receives a
+  small PDF of the pages to read and returns one text per page, with a
+  confidence.
+</p>
+
+<h2>Install</h2>
+<pre><code>npm install pdf-vizyr</code></pre>
+<p>
+  ES modules, Node.js 24 or later. The TypeScript types ship with the package.
+  The licence is MIT.
+</p>
+
+<h2>Read a PDF with scanned pages</h2>
+<pre><code>import { readFileSync } from "node:fs";
+import { readPdfWithVision } from "pdf-vizyr";
+
+// Your model: it receives a small PDF holding the pages to read,
+// and returns one { text, confidence } per page, in order.
+const reader = { readPages: (pdf) =&gt; callYourModel(pdf) };
+
+const { document, pageCount, scannedPages } =
+  await readPdfWithVision(new Uint8Array(readFileSync("scan.pdf")), reader);</code></pre>
+
+<h2>Prior work</h2>
+<p>
+  pdf-vizyr completes <a href="/pdf-skryba.html">pdf-skryba</a>, whose reading decisions follow Side Liu, Jiangpeng Liu, Jinwen Xin, Guojun Peng and Jiang Ming, “Beyond the Editing Canvas: Evidence Divergence in OOXML-to-LLM Ingestion”, <a href="https://arxiv.org/abs/2608.25880">arXiv:2608.25880</a>: the extraction path, not the model, decides what a language model sees of a document.
+</p>
+
+<h2>Related libraries</h2>
+<ul>
+  <li><a href="/pdf-skryba.html">pdf-skryba</a>, reads a PDF into a structured document.</li>
+  <li><a href="/docs-scribe.html">docs-scribe</a>, the same idea for Word, PowerPoint and Excel files.</li>
+  <li><a href="/doc-ir.html">doc-ir</a>, the document model shared by both readers, and the check that no word was lost.</li>
+  <li><a href="/jpeg-skryba.html">jpeg-skryba</a>, a JPEG decoder and encoder that gives the same bytes as libjpeg-turbo.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>
+  Questions and bug reports go to the
+  <a href="https://github.com/numiastowski-design/pdf-vizyr/issues">GitHub issues</a>,
+  or to <a href="mailto:contact@miksumia.com">contact@miksumia.com</a>.
+</p>
+</main>
+
+<footer>
+  <nav aria-label="Legal and policies">
+    <a href="/privacy.html">Privacy policy</a>
+    <a href="/security.html">Security</a>
+    <a href="/policies.html">Policies</a>
+    <a href="/terms.html">Terms of use</a>
+    <a href="/support.html">Support</a>
+    <a href="/guide.html">Guide</a>
+    <a href="/legal.html">Legal notice</a>
+  </nav>
+  <p class="legal">
+    MIKSUMIA — SARL, SIREN 919 860 452, 70 boulevard Desgranges, 92330 Sceaux, France.
+  </p>
+</footer>
+
+</div>
+</body>
+</html>

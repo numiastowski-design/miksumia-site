@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pdf-vizyr — lire les pages scannées d&#x27;un PDF avec votre propre modèle d&#x27;IA</title>
+<meta name="description" content="pdf-vizyr lit les pages scannées d&#x27;un PDF avec un modèle d&#x27;IA que vous fournissez, vérifie les transcriptions et recompose le document dans l&#x27;ordre des pages sur pdf-skryba. Open source, licence MIT, sur npm.">
+<link rel="canonical" href="https://miksumia.com/pdf-vizyr-fr.html">
+<link rel="alternate" hreflang="en" href="https://miksumia.com/pdf-vizyr.html">
+<link rel="alternate" hreflang="fr" href="https://miksumia.com/pdf-vizyr-fr.html">
+<link rel="alternate" hreflang="x-default" href="https://miksumia.com/pdf-vizyr.html">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miksumia">
+<meta property="og:title" content="pdf-vizyr — lire les pages scannées d&#x27;un PDF avec votre propre modèle d&#x27;IA">
+<meta property="og:description" content="pdf-vizyr lit les pages scannées d&#x27;un PDF avec un modèle d&#x27;IA que vous fournissez, vérifie les transcriptions et recompose le document dans l&#x27;ordre des pages sur pdf-skryba. Open source, licence MIT, sur npm.">
+<meta property="og:url" content="https://miksumia.com/pdf-vizyr-fr.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "pdf-vizyr",
+  "description": "Lit les pages scannées d'un PDF avec un modèle d'IA que vous fournissez : lots de pages découpés par notre propre écrivain PDF, transcriptions vérifiées, document recomposé dans l'ordre des pages sur pdf-skryba.",
+  "url": "https://miksumia.com/pdf-vizyr-fr.html",
+  "inLanguage": "fr",
+  "codeRepository": "https://github.com/numiastowski-design/pdf-vizyr",
+  "programmingLanguage": "TypeScript",
+  "runtimePlatform": "Node.js 24",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": {
+    "@type": "Organization",
+    "name": "Miksumia",
+    "url": "https://miksumia.com/"
+  },
+  "sameAs": [
+    "https://www.npmjs.com/package/pdf-vizyr"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="wrap">
+
+<header class="site-header">
+  <nav aria-label="Site">
+    <a class="mark" href="/index-fr.html" aria-label="Accueil Miksumia">Miksumia</a>
+    <span class="lang"><a href="/pdf-vizyr.html" hreflang="en" lang="en">English</a></span>
+  </nav>
+</header>
+
+<main id="main">
+  <p class="back"><a href="/index-fr.html">← Tous les produits</a></p>
+<h1>pdf-vizyr</h1>
+<p class="lede">
+  Lit les pages scannées d'un PDF avec un modèle d'IA que vous fournissez, et rend le document entier, page par page.
+</p>
+<p><span class="tag">Bibliothèque</span></p>
+<p class="links">
+  <a href="https://www.npmjs.com/package/pdf-vizyr">npm</a>
+  <a href="https://github.com/numiastowski-design/pdf-vizyr">Source sur GitHub</a>
+  <a href="https://github.com/numiastowski-design/pdf-vizyr/blob/main/CHANGELOG.md">Historique des versions</a>
+</p>
+<h2>Ce qu'il fait</h2>
+<p>
+  pdf-vizyr s'appuie sur <a href="/pdf-skryba-fr.html">pdf-skryba</a>, qui lit
+  le texte numérique d'un PDF et dit quelles pages n'en ont pas. pdf-vizyr envoie
+  ces pages à votre modèle par petits lots, vérifie ce qui revient, et recompose
+  le document dans l'ordre des pages : un onglet par page, lue ou transcrite.
+</p>
+<ul>
+  <li><strong>Lots.</strong> Au plus 10 pages par appel et 12 Mo par lot, chaque lot écrit par l'écrivain PDF de pdf-skryba, sans bibliothèque PDF tierce.</li>
+  <li><strong>Une lecture douteuse échoue en entier.</strong> Une confiance trop basse, un texte vide ou un mauvais nombre de pages est une erreur, jamais un document partiel.</li>
+  <li><strong>Paragraphes.</strong> Une transcription n'a d'autre structure que ses lignes vides : chaque ligne vide ouvre un paragraphe.</li>
+</ul>
+
+<h2>Pour qui</h2>
+<p>
+  Les développeurs qui doivent lire des PDF scannés et disposent de leur propre
+  modèle de vision. pdf-vizyr n'embarque aucun modèle : vous lui donnez le vôtre,
+  sous la forme d'une fonction qui reçoit un petit PDF des pages à lire et rend
+  un texte par page, avec une confiance.
+</p>
+
+<h2>Installation</h2>
+<pre><code>npm install pdf-vizyr</code></pre>
+<p>
+  Modules ES, Node.js 24 ou plus récent. Les types TypeScript sont livrés avec
+  le paquet. Licence MIT.
+</p>
+
+<h2>Lire un PDF aux pages scannées</h2>
+<pre><code>import { readFileSync } from "node:fs";
+import { readPdfWithVision } from "pdf-vizyr";
+
+// Votre modèle : il reçoit un petit PDF des pages à lire,
+// et rend un { text, confidence } par page, dans l'ordre.
+const reader = { readPages: (pdf) =&gt; callYourModel(pdf) };
+
+const { document, pageCount, scannedPages } =
+  await readPdfWithVision(new Uint8Array(readFileSync("scan.pdf")), reader);</code></pre>
+
+<h2>Travaux de référence</h2>
+<p>
+  pdf-vizyr complète <a href="/pdf-skryba-fr.html">pdf-skryba</a>, dont les choix de lecture suivent Side Liu, Jiangpeng Liu, Jinwen Xin, Guojun Peng et Jiang Ming, “Beyond the Editing Canvas: Evidence Divergence in OOXML-to-LLM Ingestion”, <a href="https://arxiv.org/abs/2608.25880">arXiv:2608.25880</a> : c'est le chemin d'extraction, pas le modèle, qui décide de ce qu'un modèle de langage voit d'un document.
+</p>
+
+<h2>Bibliothèques liées</h2>
+<ul>
+  <li><a href="/pdf-skryba-fr.html">pdf-skryba</a>, lit un PDF en document structuré.</li>
+  <li><a href="/docs-scribe-fr.html">docs-scribe</a>, la même idée pour les fichiers Word, PowerPoint et Excel.</li>
+  <li><a href="/doc-ir-fr.html">doc-ir</a>, le modèle de document partagé par les deux lecteurs, avec la vérification qu'aucun mot n'est perdu.</li>
+  <li><a href="/jpeg-skryba-fr.html">jpeg-skryba</a>, un décodeur et encodeur JPEG qui donne les mêmes octets que libjpeg-turbo.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>
+  Questions et signalements de bogues : les
+  <a href="https://github.com/numiastowski-design/pdf-vizyr/issues">issues GitHub</a>,
+  ou <a href="mailto:contact@miksumia.com">contact@miksumia.com</a>.
+</p>
+</main>
+
+<footer>
+  <nav aria-label="Informations légales et politiques">
+    <a href="/privacy-fr.html">Politique de confidentialité</a>
+    <a href="/security-fr.html">Sécurité</a>
+    <a href="/policies-fr.html">Politiques</a>
+    <a href="/terms-fr.html">Conditions d'utilisation</a>
+    <a href="/support-fr.html">Support</a>
+    <a href="/guide-fr.html">Guide</a>
+    <a href="/legal-fr.html">Mentions légales</a>
+  </nav>
+  <p class="legal">
+    MIKSUMIA — SARL, SIREN 919 860 452, 70 boulevard Desgranges, 92330 Sceaux, France.
+  </p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* Miksumia: shared stylesheet of the home and product pages. Plain CSS, system fonts, no build step. */
+:root{
+  color-scheme:light dark;
+  --paper:#FDFDFC;
+  --ink:#14202B;
+  --muted:#5C6B7A;
+  --rule:#DDE3E9;
+  --accent:#1F4B99;
+  --accent-soft:#EDF2FA;
+  --accent-line:#D6E0F0;
+  --code-bg:#F3F5F8;
+  --card:#FFFFFF;
+  --serif:"Source Serif 4","Iowan Old Style","Charter","Georgia",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#11171D;
+    --ink:#E6EBF0;
+    --muted:#9AA8B6;
+    --rule:#2A3540;
+    --accent:#8FB3F0;
+    --accent-soft:#18243A;
+    --accent-line:#2B3E5E;
+    --code-bg:#1A222B;
+    --card:#161E26;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:18px;line-height:1.65;
+}
+.wrap{max-width:44rem;margin:0 auto;padding:0 1.5rem}
+.wrap.wide{max-width:60rem}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+.skip{position:absolute;left:-999px;top:0;background:var(--paper);padding:.5rem 1rem;font-family:var(--sans)}
+.skip:focus{left:1rem;top:1rem}
+
+.site-header{padding:2.5rem 0 0;font-family:var(--sans);font-size:.95rem}
+.site-header nav{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.mark{font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:.01em}
+.lang{color:var(--muted)}
+.back{font-family:var(--sans);font-size:.92rem;margin:1.75rem 0 0}
+
+h1{font-weight:600;font-size:2.2rem;line-height:1.18;letter-spacing:-.015em;margin:1.5rem 0 .5rem;max-width:24ch}
+.lede{font-size:1.14rem;color:var(--muted);margin:0 0 1.5rem;max-width:58ch}
+.links{font-family:var(--sans);font-size:.95rem;margin:0 0 2rem;display:flex;flex-wrap:wrap;gap:.4rem 1.25rem}
+.tag{
+  display:inline-block;font-family:var(--sans);font-size:.75rem;font-weight:500;letter-spacing:.03em;
+  text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+  border:1px solid var(--accent-line);border-radius:999px;padding:.05rem .6rem;
+}
+
+h2{
+  font-weight:600;font-size:1.25rem;letter-spacing:-.005em;
+  margin:2.75rem 0 .6rem;padding-top:1.4rem;border-top:1px solid var(--rule);
+}
+h3{font-weight:600;font-size:1.05rem;margin:1.6rem 0 .4rem}
+p{margin:0 0 1rem;max-width:66ch}
+ul{margin:0 0 1rem;padding-left:1.15rem;max-width:66ch}
+li{margin:.4rem 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--code-bg);padding:.1em .3em;border-radius:3px}
+pre{
+  font-family:var(--mono);font-size:.82rem;line-height:1.55;
+  background:var(--code-bg);border:1px solid var(--rule);border-radius:4px;
+  padding:1rem 1.15rem;margin:0 0 1.25rem;overflow-x:auto;
+}
+pre code{background:none;padding:0;font-size:inherit}
+.note,.install{
+  background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:4px;
+  padding:1.25rem 1.4rem;margin:1.5rem 0;
+}
+.note p:last-child,.install p:last-child{margin-bottom:0}
+
+/* Home: one tile per product, the whole tile is the link (heading link stretched by ::after). */
+.cards{
+  list-style:none;padding:0;margin:1.25rem 0 1rem;max-width:none;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;
+}
+.card{
+  position:relative;margin:0;display:flex;flex-direction:column;gap:.5rem;
+  background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:1.2rem 1.25rem 1.3rem;
+  transition:border-color .15s,transform .15s;
+}
+.card h3{margin:0;font-size:1.12rem}
+.card h3 a{text-decoration:none;color:var(--ink)}
+.card h3 a::after{content:"";position:absolute;inset:0;border-radius:8px}
+.card h3 a:focus-visible{outline:none}
+.card:hover{border-color:var(--accent)}
+.card:hover h3 a{color:var(--accent);text-decoration:underline}
+.card:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.card p{margin:0;font-size:.98rem;color:var(--muted)}
+.card .tag{align-self:flex-start;order:-1}
+@media (prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-2px)}}
+
+/* Publisher: the files-to-pages tree, the central motif of the product. */
+.transform{
+  margin:2.5rem 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:2rem 0;display:grid;grid-template-columns:1fr auto 1fr;gap:1.25rem;align-items:center;
+  font-family:var(--sans);font-size:.9rem;
+}
+.tree-label{display:block;color:var(--muted);margin:0 0 .85rem;font-size:.8rem}
+.tree{list-style:none;margin:0;padding:0}
+.tree ul{list-style:none;margin:.3rem 0 0;padding:0 0 0 1.05rem;border-left:1px solid var(--rule)}
+.tree li{padding:.16rem 0;margin:0;position:relative}
+.tree ul li::before{content:"";position:absolute;left:-1.05rem;top:1.05em;width:.7rem;height:1px;background:var(--rule)}
+.node-page>span{white-space:nowrap}
+.node-page>span::after{
+  content:"";display:inline-block;width:.42rem;height:.42rem;margin-left:.45rem;
+  border-radius:50%;background:var(--accent);vertical-align:.05em;
+}
+.arrow{color:var(--accent);font-size:1.35rem;text-align:center;line-height:1}
+.arrow span{display:block;font-size:.72rem;color:var(--muted);margin-top:.5rem;white-space:nowrap}
+ul.plain li{margin:.35rem 0}
+
+footer{
+  margin:4rem 0 0;border-top:1px solid var(--rule);
+  padding:1.5rem 0 3.5rem;font-family:var(--sans);font-size:.88rem;color:var(--muted);
+}
+footer nav{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem}
+.legal{margin-top:.85rem;line-height:1.7}
+
+@media (max-width:640px){
+  body{font-size:17px}
+  h1{font-size:1.85rem}
+  .transform{grid-template-columns:1fr;gap:1.5rem}
+  .arrow{transform:rotate(90deg);width:2rem;margin:0 auto}
+  .arrow span{display:none}
+}

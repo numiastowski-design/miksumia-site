@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jpeg-skryba — décodeur et encodeur JPEG en TypeScript pur, rendu comme libjpeg-turbo</title>
+<meta name="description" content="jpeg-skryba décode le JPEG baseline et progressif, rendu comme libjpeg-turbo, convertit ses couleurs et encode le JPEG baseline, en TypeScript pur sans dépendance. Open source, licence MIT, sur npm.">
+<link rel="canonical" href="https://miksumia.com/jpeg-skryba-fr.html">
+<link rel="alternate" hreflang="en" href="https://miksumia.com/jpeg-skryba.html">
+<link rel="alternate" hreflang="fr" href="https://miksumia.com/jpeg-skryba-fr.html">
+<link rel="alternate" hreflang="x-default" href="https://miksumia.com/jpeg-skryba.html">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miksumia">
+<meta property="og:title" content="jpeg-skryba — décodeur et encodeur JPEG en TypeScript pur, rendu comme libjpeg-turbo">
+<meta property="og:description" content="jpeg-skryba décode le JPEG baseline et progressif, rendu comme libjpeg-turbo, convertit ses couleurs et encode le JPEG baseline, en TypeScript pur sans dépendance. Open source, licence MIT, sur npm.">
+<meta property="og:url" content="https://miksumia.com/jpeg-skryba-fr.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "jpeg-skryba",
+  "description": "Décode le JPEG baseline et progressif, rendu comme libjpeg-turbo, convertit ses couleurs et encode le JPEG baseline, en TypeScript pur sans dépendance.",
+  "url": "https://miksumia.com/jpeg-skryba-fr.html",
+  "inLanguage": "fr",
+  "codeRepository": "https://github.com/numiastowski-design/jpeg-skryba",
+  "programmingLanguage": "TypeScript",
+  "runtimePlatform": "Node.js 24",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": {
+    "@type": "Organization",
+    "name": "Miksumia",
+    "url": "https://miksumia.com/"
+  },
+  "sameAs": [
+    "https://www.npmjs.com/package/jpeg-skryba"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="wrap">
+
+<header class="site-header">
+  <nav aria-label="Site">
+    <a class="mark" href="/index-fr.html" aria-label="Accueil Miksumia">Miksumia</a>
+    <span class="lang"><a href="/jpeg-skryba.html" hreflang="en" lang="en">English</a></span>
+  </nav>
+</header>
+
+<main id="main">
+  <p class="back"><a href="/index-fr.html">← Tous les produits</a></p>
+<h1>jpeg-skryba</h1>
+<p class="lede">
+  Décode le JPEG baseline et progressif, rendu comme libjpeg-turbo, convertit ses couleurs et encode le JPEG baseline, en TypeScript pur, sans dépendance.
+</p>
+<p><span class="tag">Bibliothèque</span></p>
+<p class="links">
+  <a href="https://www.npmjs.com/package/jpeg-skryba">npm</a>
+  <a href="https://github.com/numiastowski-design/jpeg-skryba">Source sur GitHub</a>
+  <a href="https://github.com/numiastowski-design/jpeg-skryba/blob/main/CHANGELOG.md">Historique des versions</a>
+</p>
+<h2>Ce qu'il fait</h2>
+<p>
+  jpeg-skryba est le décodeur JPEG de <a href="/pdf-skryba-fr.html">pdf-skryba</a>,
+  publié à part. Il décode le JPEG baseline, séquentiel étendu et progressif vers
+  les composantes ou les couleurs que donne libjpeg-turbo, sait décoder
+  directement à la moitié, au quart ou au huitième de la taille, ou seulement une
+  région de l'image, et encode du JPEG baseline à partir de pixels RGBA.
+</p>
+<p>
+  Aucun autre décodeur derrière celui-ci : un format qu'il ne lit pas est refusé
+  avec une raison nommée, comme un flux mal formé ou une limite atteinte. Sur
+  demande, un flux abîmé ou tronqué est lu comme libjpeg le lit, avec la liste de
+  ce qui a été franchi.
+</p>
+
+<h2>Pour qui</h2>
+<p>
+  Les développeurs JavaScript et TypeScript qui doivent décoder ou encoder du
+  JPEG sans module natif ni dépendance, et veulent les mêmes octets que
+  libjpeg-turbo.
+</p>
+
+<h2>Installation</h2>
+<pre><code>npm install jpeg-skryba</code></pre>
+<p>
+  Modules ES, Node.js 24 ou plus récent. Les types TypeScript sont livrés avec
+  le paquet. Aucune dépendance à l'exécution. Licence MIT.
+</p>
+
+<h2>Décoder et encoder</h2>
+<pre><code>import { readFileSync } from "node:fs";
+import { decodeJpegToRgba, encodeJpegRgba } from "jpeg-skryba";
+
+const bytes = new Uint8Array(readFileSync("photo.jpg"));
+
+// Les couleurs que donne libjpeg-turbo : R, V, B et un alpha de 255 par pixel.
+const image = decodeJpegToRgba(bytes);
+
+// Un JPEG baseline 4:2:0 de ces pixels, en qualité 80.
+const jpeg = encodeJpegRgba(image, 80);</code></pre>
+
+<h2>Travaux de référence</h2>
+<p>
+  jpeg-skryba est la couche image des lecteurs dont les choix de lecture suivent Side Liu, Jiangpeng Liu, Jinwen Xin, Guojun Peng et Jiang Ming, “Beyond the Editing Canvas: Evidence Divergence in OOXML-to-LLM Ingestion”, <a href="https://arxiv.org/abs/2608.25880">arXiv:2608.25880</a> : c'est le chemin d'extraction, pas le modèle, qui décide de ce qu'un modèle de langage voit d'un document.
+</p>
+
+<h2>Bibliothèques liées</h2>
+<ul>
+  <li><a href="/pdf-skryba-fr.html">pdf-skryba</a>, lit un PDF en document structuré.</li>
+  <li><a href="/docs-scribe-fr.html">docs-scribe</a>, la même idée pour les fichiers Word, PowerPoint et Excel.</li>
+  <li><a href="/doc-ir-fr.html">doc-ir</a>, le modèle de document partagé par les deux lecteurs, avec la vérification qu'aucun mot n'est perdu.</li>
+  <li><a href="/pdf-vizyr-fr.html">pdf-vizyr</a>, lit les pages scannées d'un PDF avec un modèle d'IA que vous fournissez.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>
+  Questions et signalements de bogues : les
+  <a href="https://github.com/numiastowski-design/jpeg-skryba/issues">issues GitHub</a>,
+  ou <a href="mailto:contact@miksumia.com">contact@miksumia.com</a>.
+</p>
+</main>
+
+<footer>
+  <nav aria-label="Informations légales et politiques">
+    <a href="/privacy-fr.html">Politique de confidentialité</a>
+    <a href="/security-fr.html">Sécurité</a>
+    <a href="/policies-fr.html">Politiques</a>
+    <a href="/terms-fr.html">Conditions d'utilisation</a>
+    <a href="/support-fr.html">Support</a>
+    <a href="/guide-fr.html">Guide</a>
+    <a href="/legal-fr.html">Mentions légales</a>
+  </nav>
+  <p class="legal">
+    MIKSUMIA — SARL, SIREN 919 860 452, 70 boulevard Desgranges, 92330 Sceaux, France.
+  </p>
+</footer>
+
+</div>
+</body>
+</html>

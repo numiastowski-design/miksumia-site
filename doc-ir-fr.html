@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>doc-ir — le modèle de document commun à pdf-skryba et docs-scribe</title>
+<meta name="description" content="doc-ir est la représentation dans laquelle revient un document lu, commune à pdf-skryba et docs-scribe, avec la vérification qu&#x27;aucun mot n&#x27;a été perdu. Open source, licence MIT, sur npm.">
+<link rel="canonical" href="https://miksumia.com/doc-ir-fr.html">
+<link rel="alternate" hreflang="en" href="https://miksumia.com/doc-ir.html">
+<link rel="alternate" hreflang="fr" href="https://miksumia.com/doc-ir-fr.html">
+<link rel="alternate" hreflang="x-default" href="https://miksumia.com/doc-ir.html">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miksumia">
+<meta property="og:title" content="doc-ir — le modèle de document commun à pdf-skryba et docs-scribe">
+<meta property="og:description" content="doc-ir est la représentation dans laquelle revient un document lu, commune à pdf-skryba et docs-scribe, avec la vérification qu&#x27;aucun mot n&#x27;a été perdu. Open source, licence MIT, sur npm.">
+<meta property="og:url" content="https://miksumia.com/doc-ir-fr.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "doc-ir",
+  "description": "La représentation dans laquelle revient un document lu, et la mesure qui dit qu'aucun mot n'a été perdu. La base commune de pdf-skryba et docs-scribe.",
+  "url": "https://miksumia.com/doc-ir-fr.html",
+  "inLanguage": "fr",
+  "codeRepository": "https://github.com/numiastowski-design/doc-ir",
+  "programmingLanguage": "TypeScript",
+  "runtimePlatform": "Node.js 20",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": {
+    "@type": "Organization",
+    "name": "Miksumia",
+    "url": "https://miksumia.com/"
+  },
+  "sameAs": [
+    "https://www.npmjs.com/package/doc-ir"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="wrap">
+
+<header class="site-header">
+  <nav aria-label="Site">
+    <a class="mark" href="/index-fr.html" aria-label="Accueil Miksumia">Miksumia</a>
+    <span class="lang"><a href="/doc-ir.html" hreflang="en" lang="en">English</a></span>
+  </nav>
+</header>
+
+<main id="main">
+  <p class="back"><a href="/index-fr.html">← Tous les produits</a></p>
+<h1>doc-ir</h1>
+<p class="lede">
+  La forme commune d'un document lu, et la vérification qu'aucun mot n'a été perdu en route.
+</p>
+<p><span class="tag">Bibliothèque</span></p>
+<p class="links">
+  <a href="https://www.npmjs.com/package/doc-ir">npm</a>
+  <a href="https://github.com/numiastowski-design/doc-ir">Source sur GitHub</a>
+  <a href="https://github.com/numiastowski-design/doc-ir/blob/main/CHANGELOG.md">Historique des versions</a>
+</p>
+<h2>Ce qu'il fait</h2>
+<p>
+  doc-ir définit la représentation que rendent les deux lecteurs :
+  <a href="/pdf-skryba-fr.html">pdf-skryba</a> pour les PDF et
+  <a href="/docs-scribe-fr.html">docs-scribe</a> pour Word, PowerPoint, Excel
+  et les exports Google. Un titre, un tableau ou une liste a la même forme,
+  quel que soit le lecteur qui l'a produit.
+</p>
+<p>
+  Il contient aussi la vérification de conservation, <code>textConservation</code> :
+  vous lui donnez les mots de la source et le texte publié, bloc par bloc, et il
+  dit quels mots manquent. Elle ne charge aucun lecteur.
+</p>
+
+<h2>Pour qui</h2>
+<ul>
+  <li><strong>Vous utilisez un lecteur.</strong> Inutile d'installer ce paquet : chaque lecteur réexporte ce qu'il faut depuis son entrée <code>light</code>, et installe doc-ir comme dépendance.</li>
+  <li><strong>Votre code prend la sortie des deux lecteurs.</strong> Importez les types d'ici : une même fonction accepte un document, quel que soit le lecteur.</li>
+  <li><strong>Vous vérifiez seulement un texte publié contre sa source.</strong> <code>textConservation</code> est ici et ne charge aucun lecteur.</li>
+</ul>
+
+<h2>Installation</h2>
+<pre><code>npm install doc-ir</code></pre>
+<p>
+  Modules ES uniquement, Node.js 20 ou plus récent. Les types TypeScript sont
+  livrés avec le paquet. Licence MIT.
+</p>
+
+<h2>Vérifier un texte publié</h2>
+<pre><code>import { lostWords, textConservation } from "doc-ir";
+
+// La source : un tableau de fragments de texte par page, chacun avec sa place sur la page.
+const run = (text, y) =&gt; ({ text, x: 72, y, width: 200, fontSize: 11, hasEOL: true });
+const source = [[run("Quarterly report", 700), run("Revenue grew by four percent.", 680)]];
+
+// Ce que vous avez publié, en texte brut, bloc par bloc.
+const verdict = textConservation(source, { blocks: ["Quarterly report"] });
+
+verdict.decision;    // "lost"
+lostWords(verdict);  // les mots de la source absents du texte publié</code></pre>
+<p>
+  Deux entrées sont une API publique : <code>doc-ir</code> et
+  <code>doc-ir/language</code> (détection de la langue). Les autres servent les
+  deux lecteurs et l'application de l'éditeur, et ne promettent rien.
+</p>
+
+<h2>Travaux de référence</h2>
+<p>
+  Side Liu, Jiangpeng Liu, Jinwen Xin, Guojun Peng et Jiang Ming, “Beyond the Editing Canvas: Evidence Divergence in OOXML-to-LLM Ingestion”, <a href="https://arxiv.org/abs/2608.25880">arXiv:2608.25880</a>. Sa leçon est la raison d'être des lecteurs et de cette vérification : c'est le chemin d'extraction, pas le modèle, qui décide de ce qu'un modèle de langage voit d'un document.
+</p>
+
+<h2>Bibliothèques liées</h2>
+<ul>
+  <li><a href="/pdf-skryba-fr.html">pdf-skryba</a>, lit un PDF en document structuré.</li>
+  <li><a href="/docs-scribe-fr.html">docs-scribe</a>, la même idée pour les fichiers Word, PowerPoint et Excel.</li>
+  <li><a href="/jpeg-skryba-fr.html">jpeg-skryba</a>, un décodeur et encodeur JPEG qui donne les mêmes octets que libjpeg-turbo.</li>
+  <li><a href="/pdf-vizyr-fr.html">pdf-vizyr</a>, lit les pages scannées d'un PDF avec un modèle d'IA que vous fournissez.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>
+  Questions et signalements de bogues : les
+  <a href="https://github.com/numiastowski-design/doc-ir/issues">issues GitHub</a>,
+  ou <a href="mailto:contact@miksumia.com">contact@miksumia.com</a>.
+</p>
+</main>
+
+<footer>
+  <nav aria-label="Informations légales et politiques">
+    <a href="/privacy-fr.html">Politique de confidentialité</a>
+    <a href="/security-fr.html">Sécurité</a>
+    <a href="/policies-fr.html">Politiques</a>
+    <a href="/terms-fr.html">Conditions d'utilisation</a>
+    <a href="/support-fr.html">Support</a>
+    <a href="/guide-fr.html">Guide</a>
+    <a href="/legal-fr.html">Mentions légales</a>
+  </nav>
+  <p class="legal">
+    MIKSUMIA — SARL, SIREN 919 860 452, 70 boulevard Desgranges, 92330 Sceaux, France.
+  </p>
+</footer>
+
+</div>
+</body>
+</html>
